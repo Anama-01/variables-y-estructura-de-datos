@@ -1,0 +1,73 @@
+---
+title: "Variables y tipos de datos"
+author: "Anamaria Rodríguez Ramirez"
+date: today
+execute:
+  encoding: UTF-8
+format:
+  html:
+    html-math-method: mathjax
+    charset: utf-8
+    toc: true
+    number-sections: true
+    theme: cosmo
+  pdf:
+    toc: true
+    toc-title: "Contenido"
+    number-sections: true
+    documentclass: scrreprt
+    geometry:
+      - top=25mm
+      - left=25mm
+      - right=25mm
+      - bottom=25mm
+lang: es
+bibliography: referencias.bib     # Archivo BibTeX con todas las referencias
+---
+
+# Estructura de datos
+
+En base al capítulo **Estructuras de datos**, del libro [@rodriguez2026sig], se desarrollaron los ejercicios planteados en tres lenguajes de programación, Python, R y Julia.
+
+## Sobre el Ejercicio 1...
+
+- En términos de topología espacial y seguridad del código, _¿Cuál es la ventaja de guardar las coordenadas individuales (X, Y) como Tuplas inmutables, pero guardar la ruta completa como una Lista mutable?_ *¿Qué pasaría si intentas modificar directamente la latitud del punto_1 usando punto_1[0] = 12.0000 en Python o Julia?*
+
+La ventaja principal del uso de Tuplas inmutables, es que datos sensibles como las coordenadas individuales (X, Y) no pueden ser modificados accidentalmente, lo que garantiza la integridad de los datos. Por otro lado, guardar la ruta completa como una Lista mutable permite flexibilidad para agregar o eliminar puntos a lo largo del tiempo, lo que es útil para hacer modificaciones dinámicas en la ruta.
+
+Si se interara modificar la latitud del `punto_1` usando `punto_1[0] = 12.0000` en Python o Julia, se generaría un error de tipo, ya que las Tuplas son inmutables y no permiten la asignación directa a sus elementos. En Python, se lanzaría un `TypeError`, con la siguiente información: "TypeError: 'tuple' object does not support item assignment", mientras que en Julia se produciría un error similar indicando que no se puede modificar una tupla (ERROR: MethodError: no method matching setindex!(::Tuple, ...)).
+
+## Sobre el Ejercicio 2...
+
+- En R, existe un debate constante entre usar c() o list(). Si estuvieras programando en R y necesitaras almacenar la lista de "ecosistemas" dentro de las propiedades del parque, _¿qué comando usarías para agrupar esos textos específicos y por qué?_
+
+En R, para almacenar la lista de "ecosistemas" dentro de las propiedades del parque, usaría el comando `list()`. Esto se debe a que `list()` permite almacenar elementos de diferentes tipos y estructuras, lo que es ideal para agrupar textos específicos como los nombres de los ecosistemas. Además, `list()` proporciona una mayor flexibilidad para acceder a cada elemento individualmente, lo que facilita la manipulación y el análisis de los datos posteriormente. Por otro lado, `c()` se utiliza principalmente para combinar elementos en un vector, lo que no sería adecuado para almacenar una colección de textos con diferentes características. Asímismo, `c()` al ser de caracter inmutable, no permitiría modificar la lista de ecosistemas una vez creada, lo que limitaría su utilidad en este contexto.
+
+## Pregunta General (Slicing)
+
+- Explica brevemente la diferencia crítica en el comportamiento de extracción de rangos (slicing) si ejecutas ruta[1:3] en Python comparado con ejecutar el mismo código en R o Julia. ¿Cuántos elementos te devuelve cada uno y por qué?
+
+Python se comporta de manera distinta en el _slicing_ en comparación con R y Julia. Si se explica en términos de conjuntos, el _slicing_ de python funciona como un conjunto que inicia cerrado, pero termina abierto. Es decir, incluye el primer elemento del rango, pero excluye el último. Por lo tanto, al ejecutar `ruta[1:3]` en Python, se obtendrían los elementos en las posiciones 1 y 2, pero no el elemento en la posición 3. En cambio, tanto R como Julia utilizan un enfoque de _slicing_ que en terminos de conjuntos, funciona como uno cerrado. Por lo tanto, al ejecutar `ruta[1:3]` en R o Julia, se obtendrían los elementos en las posiciones 1, 2 y 3. En resumen, Python devuelve 2 elementos (posiciones 1 y 2), mientras que R y Julia devuelven 3 elementos (posiciones 1, 2 y 3) debido a la diferencia en cómo manejan los rangos en el _slicing_.
+
+# Códigos de Python, R y Julia
+
+Para el desarrollo de los ejercicios propuestos para el capítulo, se puede acceder a los 'scripts' de cada lenguaje
+
+## Python
+
+El código puede ser consultado en el siguiente archivo:
+
+[Script de Python](estructura_datos.py)
+
+## R
+
+El código puede ser consultado en el siguiente archivo:
+
+[Script de R](estructura_datos.R)
+
+## Julia
+
+
+El código puede ser consultado en el siguiente archivo:
+
+[Script de Julia](estructura_datos.jl)

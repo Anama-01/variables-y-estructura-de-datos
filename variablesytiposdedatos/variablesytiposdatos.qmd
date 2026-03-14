@@ -1,0 +1,203 @@
+---
+title: "Variables y tipos de datos"
+author: "Anamaria Rodríguez Ramirez"
+date: today
+format:
+  html:
+    toc: true
+    number-sections: true
+    theme: cosmo
+  pdf:
+    toc: true
+    toc-title: "Contenido"
+    number-sections: true
+    documentclass: scrreprt
+    geometry:
+      - top=25mm
+      - left=25mm
+      - right=25mm
+      - bottom=25mm
+engine: julia
+---
+
+# Variables y tipos de datos
+
+En el presente informe se describen las variables y tipos de datos utilizados en el análisis geoespacial, en tres lenguajes de programación: Python, R y Julia. Se realiza el mismo código para los tres lenguajes, con el fin de comparar la sintaxis y las funcionalidades de cada uno.
+
+## Ejercicio 1
+
+¿Qué índice numérico utilizaste para extraer la longitud de la colección y por qué ese número específicamente? ¿Qué error arrojaría el lenguaje si usas el índice del lenguaje opuesto (ej. usar 0 en R o 1 en Python buscando el primer elemento)?
+
+Para extraer la longitud de la colección, se utilizó el índice 1 en R y Julia, y el índice 0 en Python. Esto se debe a que en R y Julia, los índices comienzan en 1, mientras que en Python, los índices comienzan en 0. De utilizarse un indice de lenguaje opuesto, para el caso de R o Julia, se arrojaría un error de "índice fuera de rango" o "subíndice fuera de rango", ya que el índice 0 no existe en estos lenguajes. En Python, si se utilizara el índice 1 para buscar el primer elemento, se obtendría el segundo elemento de la colección, lo que podría llevar a resultados incorrectos en el análisis.
+
+## Ejercicio 2
+En términos de geoprocesamiento de bases de datos relacionales, ¿por qué es un paso crítico y obligatorio aplicar métodos de limpieza como .strip() o trimws() antes de realizar uniones de tablas (Joins) basadas en nombres de municipios o regiones?
+
+Es necesario realizar primero la limpieza y dar uniformidad a los datos, para evitar errores a la hora de compilar información, para poder dar un análisis ante un parámetro general que puede estar escrito de diversas maneras. Por ende, el uso de métodos de limpieza como .strip() o trimws() es fundamental para eliminar espacios en blanco, caracteres especiales o inconsistencias en los nombres de municipios o regiones. Esto garantiza que las uniones de tablas (Joins) se realicen correctamente, evitando la pérdida de datos o la generación de resultados incorrectos debido a discrepancias en los nombres. 
+
+## Pregunta General: 
+
+Explica brevemente la diferencia fundamental entre el uso de triples comillas """ en Python versus su uso en Julia.
+
+Las comillas en Python permite tener cadenas de texto multilínea, facilitando la descripción detallada del código en textos largos, siendo util a la hora de explicar la funcionalidad de un bloque de código. En Julia, las comillas triples se utilizan para crear cadenas de texto multilínea, pero también se emplean para definir cadenas de documentación(dogstrings), que son comentarios de documentación asociados a funciones, tipos o módulos. Esto permite que se proporcione información detallada sobre el propósito y uso de sus funciones, mejorando la legibilidad y comprensión del código.
+
+Para el desarrollo de las preguntas anteriormente planteadas, se desarrollo el siguiente código, correspondiente a los ejercicios 1 y 2, en los tres lenguajes de programación.
+
+# Ejercicio 1: Asignación de variables y operaciones básicas
+```{r}
+#| label: setup_benchmark
+#| code-fold: true
+# #| include: false
+#| results: asis
+source("/home/rstudio/work/j_eval_j_plot.r", encoding = "UTF-8")
+```
+
+## Lenguaje Python
+```{python}
+## Ejercicio 1: Asignación de variables y operaciones básicas
+
+# Definición de variables
+
+nombre_estacion = "Páramo de Santurbán"
+latitud = 7.2514
+longitud = -72.9069
+elevacion_msnm = 3350
+activa = True
+
+#Estructura de colección
+
+coordenadas = (latitud, longitud)
+
+#Diccionario
+metadatos_estacion = {
+    "nombre": nombre_estacion,
+    "coordenadas": coordenadas,
+    "elevacion_msnm": elevacion_msnm,
+    "activa": activa
+}
+
+longitud_coordenadas = metadatos_estacion["coordenadas"][1]
+
+print("La longitud de la estación es:", longitud_coordenadas)
+
+elevacion_msnm += 12.5
+
+print(f"La estación {metadatos_estacion['nombre']} se encuentra operativa en la longitud {metadatos_estacion['coordenadas'][1]} a una altura actualizada de {elevacion_msnm} msnm.")
+```
+
+## Lenguaje R
+```{r}
+## Ejercicio 1: Asignación de variables y operaciones básicas
+
+# Definición de variables.
+
+nombre_estacion <- "Páramo de Santurbán"
+latitud <- 7.2514
+longitud <- -72.9069
+elevacion_msnm <- 3350
+activa <- TRUE
+
+#Estructura de colección
+
+coordenadas <- c(latitud, longitud)
+
+metadatos_estacion <- list(
+  "nombre" = nombre_estacion,
+  "coordenadas" = coordenadas,
+  "elevacion_msnm" = elevacion_msnm,
+  "activa" = activa
+)
+
+longitud_coordenadas <- metadatos_estacion$coordenadas[2]
+longitud_coordenadas
+
+elevacion_msnm <- elevacion_msnm + 12.5
+
+mensaje <- sprintf(
+  "La estación %s se encuentra operativa en la longitud %.4f a una altura actualizada de %.1f msnnm.",
+  metadatos_estacion$nombre, 
+  longitud_coordenadas, 
+  elevacion_msnm
+)
+print(mensaje)
+
+```
+
+## Lenguaje Julia
+```{Julia}
+
+## Ejercicio 1: Asignación de variables y operaciones básicas
+
+# Definición de variables
+
+nombre_estacion = "Páramo de Santurbán"
+latitud = 7.2514
+longitud = -72.9069
+elevacion_msnm = 3350
+activa = true
+
+#Estructura de colección
+
+coordenadas = [latitud, longitud]
+
+#Diccionario
+
+metadatos_estacion = Dict(
+    "nombre" => nombre_estacion,
+    "coordenadas" => coordenadas,
+    "elevacion_msnm" => elevacion_msnm,
+    "activa" => activa
+)
+
+longitud_coordenadas = metadatos_estacion["coordenadas"][2]
+
+println("La longitud de las coordenadas es: ", longitud_coordenadas)
+
+elevacion_msnm += 12.5
+
+mensaje = "La estación $nombre_estacion se encuentra operativa en la longitud $longitud_coordenadas a una altura actualizada de $elevacion_msnm msnm."
+
+println(mensaje)
+```
+
+# Ejercicio 2: Trabajando con strings
+## Lenguaje Python
+```{python}
+## Ejercicio 2: Trabajando con strings
+
+registro_crudo = "   sAnTuaRio de fAuna Y flora iGuaQue   "
+
+registro_limpio = registro_crudo.strip().lower().title()
+registro_limpioreplace = registro_limpio.replace("Y", "y")
+
+print("Reporte de Limpieza Toponímica: \n\tRegistro Original: '", registro_crudo, "'\n\t Registro Limpio: '",registro_limpioreplace,"'\nEstado: Listo para cruce espacial"
+)
+```
+
+## Lenguaje R
+```{r}
+## Ejercicio 2: Trabajando con strings
+registro_crudo <- "   sAnTuaRio de fAuna Y flora iGuaQue   "
+registro_limpio <- tolower(trimws(registro_crudo))
+registro_limpiotittle <- tools::toTitleCase(registro_limpio)
+registro_limpioreplace <- gsub("Y", "y", registro_limpiotittle)
+
+resultado <- sprintf(
+  "Reporte de Limpieza Toponímica: \n\t Registro Original: '%s'\n\t Registro Limpio: '%s'\nEstado: Listo para cruce espacial",
+  registro_crudo, 
+  registro_limpioreplace
+)
+cat(resultado)
+```
+
+## Lenguaje Julia
+```{Julia}
+## Ejercicio 2: Trabajando con strings
+registro_crudo = "   sAnTuaRio de fAuna Y flora iGuaQue   "
+
+registro_limpio = strip(titlecase(lowercase(registro_crudo)))
+registro_limpioreplace = replace(registro_limpio, "Y" => "y")
+
+resultado = "Reporte de Limpieza Toponímica: \n\tRegistro Original:  $registro_crudo \n\t Registro Limpio: $registro_limpioreplace \n\tEstado: Listo para cruce espacial"
+println(resultado)
+```

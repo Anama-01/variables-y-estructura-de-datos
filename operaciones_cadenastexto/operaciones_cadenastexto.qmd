@@ -1,0 +1,72 @@
+---
+title: "Operaciones con Cadenas de Texto (Strings)"
+author: "Anamaria Rodríguez Ramirez"
+date: today
+execute:
+  encoding: UTF-8
+format:
+  html:
+    html-math-method: mathjax
+    charset: utf-8
+    toc: true
+    number-sections: true
+    theme: cosmo
+  pdf:
+    toc: true
+    toc-title: "Contenido"
+    number-sections: true
+    documentclass: scrreprt
+    geometry:
+      - top=25mm
+      - left=25mm
+      - right=25mm
+      - bottom=25mm
+lang: es
+bibliography: referencias.bib     # Archivo BibTeX con todas las referencias
+---
+
+# Operaciones con Cadenas de Texto (Strings)
+
+En el presente trabajo, basado en el libro de [@rodriguez2026sig], se realizaron los ejercicios propuestos para comprensión de las operaciones que se realizan en cadenas de texto, para la limpieza y estandarización del formato en el cuál se encuentran los datos, para su posterior procesamiento, evitando futuras complicaciones por no realizar un previo proceso.
+
+Los códigos ejecutados para la realización del mismo, se encuentran en los archivos adjuntados.
+
+## Sobre el ejercicio 1 ...
+- ¿Por qué es una mala práctica depender únicamente de la función “Reemplazar” ` (.replace() / gsub()) ` para quitar espacios accidentales al inicio o final de un texto en bases de datos geográficas grandes, en lugar de usar funciones dedicadas como ` strip()`  o ` trimws()` ?
+
+Porque además de no ser funciones diseñadas para la eliminación de espacios, debido a que ese no es su propósito y uso específico, existe el riesgo de se provoquen reemplazos innecesarios dentro de las cadenas, lo que puede alterar datos que son válidos como por ejemplo nombres de lugares compuestos. Asímismo, es menos eficiente para la máquina su uso, siendo una expresión mas compleja, incumpliendo la regla de oro en programación que es hacer líneas de código simplificadas. Por su parte, las funciones de `strip()` para Python y Julia o `trims()` para R, están diseñada y optimizadas para eliminar unicamente los espacios extremos del texto, lo que reduce errores, mejora la calidad del código y aumenta su eficiencia en el procesamiento de grandes volúmenes de datos.
+
+## Sobre el Ejercicio 2...
+- En la creación de la geometría WKT, si omitieras el paso de convertir el texto extraído a número decimal ` (Float)`  y construyeras el WKT directamente concatenando los textos originales, ¿qué impacto tendría esto al intentar realizar un cálculo de distancia espacial dentro de PostGIS o QGIS posteriormente?
+
+No se podrían realizar cálculos, debido a que se estaría trabajando con infromación tipo texto ` (strings)` , que no es posible para la máquina realizarlo, por ello, es necesaria la transformación numérica a decimales ` (float)` , porque es el tipo de dato sobre el cuál se pueden emplear operaciones matemáticas. Requiere entonces, de una limpieza del texto entregado en la data, para transformar a datos de geometría WKT, para poder hacer los análisis respectivos.
+
+## Pregunta General (Split en R)...
+
+- Si decidiste resolver el Ejercicio 2 usando R, explica por qué fue necesario utilizar `unlist()` o los dobles corchetes [[1]] después de ejecutar la función `strsplit()`. Si usaste Python o Julia, explica cómo se diferencia la salida de la función `split()` en tu lenguaje respecto a R.
+
+Es necesario usar el doble corchete [[ ]], porque R interpreta esta infomación como empaquetamiento, y de usar únicamente un único corchete [], devuelve la información en una lista, si una lista, sin desempaquetar la información, lo que generará que R arroje un error. Por ende, para acceder a la información de dicha lista, es necesario convertir la lista en vector con `unlist`, o acceder a el mediante el doble corchete `[[ ]]`. Para el caso de Python y Julia, la función `split()`, devuelve una lista o arreglo de elementos, que no requiere de un paso adicional para acceder a los componentes del texto.
+
+# Códigos.
+
+Los códigos desarrollados para el presente ejercicio se encuentran a continuación.
+
+## Python
+
+El código puede ser consultado en el siguiente archivo:
+
+[Script de Python](operaciones_cadenastexto.py)
+
+## R
+
+El código puede ser consultado en el siguiente archivo:
+
+[Script de R](operaciones_cadenastexto.R)
+
+## Julia
+
+El código puede ser consultado en el siguiente archivo:
+
+[Script de Julia](operaciones_cadenastexto.jl)
+
+# Referencias

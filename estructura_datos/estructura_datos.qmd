@@ -71,3 +71,5 @@ El código puede ser consultado en el siguiente archivo:
 El código puede ser consultado en el siguiente archivo:
 
 [Script de Julia](estructura_datos.jl)
+
+# Referencias
